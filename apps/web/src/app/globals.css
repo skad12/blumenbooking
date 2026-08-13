@@ -1,0 +1,29 @@
+@import "@blumen/ui/styles/globals.css";
+
+:root {
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces", ui-serif, Georgia, serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Listing / room card motion (report: 200–300ms, transform/opacity only) */
+@media (prefers-reduced-motion: no-preference) {
+  .booking-card-motion {
+    transition:
+      transform 0.3s ease-out,
+      box-shadow 0.3s ease-out,
+      border-color 0.2s ease-in-out;
+  }
+}
+

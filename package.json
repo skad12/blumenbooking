@@ -1,0 +1,19 @@
+{
+  "name": "blumen-booking",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter @blumen/web --filter @blumen/dashboard dev",
+    "dev:web": "pnpm --filter @blumen/web dev",
+    "dev:dashboard": "pnpm --filter @blumen/dashboard dev",
+    "build": "pnpm -r --filter @blumen/web --filter @blumen/dashboard build",
+    "build:web": "pnpm --filter @blumen/web build",
+    "build:dashboard": "pnpm --filter @blumen/dashboard build",
+    "lint": "pnpm -r --filter @blumen/web --filter @blumen/dashboard lint",
+    "start": "pnpm -r --parallel --filter @blumen/web --filter @blumen/dashboard start"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}

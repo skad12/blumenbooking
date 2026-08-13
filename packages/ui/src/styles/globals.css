@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Fraunces Variable", "Fraunces", ui-serif, Georgia, serif;
+
+  --background: #f4f7f6;
+  --foreground: #0f1c1a;
+  --card: #ffffff;
+  --card-foreground: #0f1c1a;
+  --popover: #ffffff;
+  --popover-foreground: #0f1c1a;
+  --primary: #0f766e;
+  --primary-foreground: #f0fdfa;
+  --secondary: #e7eeec;
+  --secondary-foreground: #134e4a;
+  --muted: #e8efed;
+  --muted-foreground: #5b6f6b;
+  --accent: #dce9e6;
+  --accent-foreground: #115e59;
+  --destructive: #dc2626;
+  --destructive-foreground: #fff1f2;
+  --border: #d5e0dd;
+  --input: #d5e0dd;
+  --ring: #0f766e;
+  --radius: 0.75rem;
+
+  --sidebar: #0b1f1c;
+  --sidebar-foreground: #d7e6e2;
+  --sidebar-primary: #14b8a6;
+  --sidebar-primary-foreground: #042f2e;
+  --sidebar-accent: #14332e;
+  --sidebar-accent-foreground: #ecfdf5;
+  --sidebar-border: #1a3832;
+  --sidebar-ring: #2dd4bf;
+
+  --chart-1: #0f766e;
+  --chart-2: #0ea5e9;
+  --chart-3: #f59e0b;
+  --chart-4: #8b5cf6;
+  --chart-5: #f43f5e;
+}
+
+.dark {
+  --background: #071312;
+  --foreground: #e8f2ef;
+  --card: #0d1c1a;
+  --card-foreground: #e8f2ef;
+  --popover: #0d1c1a;
+  --popover-foreground: #e8f2ef;
+  --primary: #2dd4bf;
+  --primary-foreground: #042f2e;
+  --secondary: #14332e;
+  --secondary-foreground: #d7e6e2;
+  --muted: #122824;
+  --muted-foreground: #93aaa4;
+  --accent: #163a34;
+  --accent-foreground: #ccfbf1;
+  --destructive: #f87171;
+  --destructive-foreground: #450a0a;
+  --border: #1e3a35;
+  --input: #1e3a35;
+  --ring: #2dd4bf;
+
+  --sidebar: #050f0e;
+  --sidebar-foreground: #d7e6e2;
+  --sidebar-primary: #2dd4bf;
+  --sidebar-primary-foreground: #042f2e;
+  --sidebar-accent: #12302b;
+  --sidebar-accent-foreground: #ecfdf5;
+  --sidebar-border: #14332e;
+  --sidebar-ring: #5eead4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--primary) 28%, transparent);
+}
+
+/* Motion design tokens (CSS) — complements @blumen/motion JS tokens */
+:root {
+  --motion-micro: 120ms;
+  --motion-fast: 180ms;
+  --motion-standard: 280ms;
+  --motion-emphasis: 400ms;
+  --motion-cinematic: 600ms;
+  --ease-out-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-premium: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-micro: 1ms;
+    --motion-fast: 1ms;
+    --motion-standard: 1ms;
+    --motion-emphasis: 1ms;
+    --motion-cinematic: 1ms;
+  }
+}
+
+@keyframes blumen-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.blumen-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 0%,
+    color-mix(in oklab, var(--muted) 40%, white) 50%,
+    var(--muted) 100%
+  );
+  background-size: 200% 100%;
+  animation: blumen-shimmer 1.6s var(--ease-in-out-premium) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blumen-skeleton-shimmer {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
